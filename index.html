@@ -79,11 +79,12 @@ const lies=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},merke=(k
 function ordner(){const f=new URLSearchParams(location.hash.slice(1)).get('ordner');
   if(f){merke('ordner',f);history.replaceState(null,'',location.pathname+location.search)}}
 ordner();addEventListener('hashchange',ordner);
-// Was Claude dabei beachten muss, steht in der CLAUDE.md des Projekts, Abschnitt Videoseite.
-const auftrag=(p,w)=>`Änderungswunsch von der Videoseite (Regeln: CLAUDE.md)
+const auftrag=(p,w)=>`Änderungswunsch von der Videoseite
 Beitrag: ${p.titel}, ${zeit(new Date(p.termin))}
 
-${w}`;
+${w}
+
+Bau die Änderung und zeig sie mir. Den geplanten Beitrag und die Videoseite erst nach meinem Ja ersetzen.`;
 // Beim Schreiben nicht zum nächsten Beitrag springen.
 const halt=()=>{if(reihe){reihe=false;$('s').textContent='Alle abspielen'}};
 function wunsch(p){
