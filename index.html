@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sendeplan · THG-Quote leicht gemacht</title>
+<style>
+:root{--bg:#0e1116;--karte:#191e27;--linie:#2c3440;--text:#f3f5f8;--leise:#a4adba;--gelb:#ffd21f;--blau:#7db4ff;--gruen:#63d6a4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.5 system-ui,"Segoe UI",sans-serif;padding:20px 16px 60px}
+main{max-width:1080px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-bottom:20px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.01em;margin-right:auto}
+header span{color:var(--leise)}header b{color:var(--text)}
+.raster{display:grid;gap:28px}
+@media(min-width:860px){.raster{grid-template-columns:360px 1fr;align-items:start}.links{position:sticky;top:20px}}
+.buehne{position:relative;aspect-ratio:9/16;max-height:74vh;margin:auto;background:#000;border-radius:18px;overflow:hidden}
+.buehne video,.buehne img{width:100%;height:100%;object-fit:contain;display:block}
+[hidden]{display:none!important}
+.knoepfe{display:flex;gap:10px;margin-top:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.knoepfe button{border:1px solid var(--linie);border-radius:12px;min-height:48px;padding:0 18px;font-weight:600}
+.knoepfe .start{flex:1;background:var(--gelb);border-color:var(--gelb);color:#14233f;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.knoepfe button:disabled{opacity:.35;cursor:default}
+ol{list-style:none;padding:0;display:grid;gap:10px}
+li{background:var(--karte);border:1px solid transparent;border-radius:16px;overflow:hidden}
+li.an{border-color:var(--gelb)}
+.zeile{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 14px 10px 10px}
+.zeile img{width:54px;height:80px;object-fit:cover;border-radius:9px;background:#000}
+.titel{display:block;font-weight:700;font-size:18px;line-height:1.3}
+.zeit{color:var(--leise);font-variant-numeric:tabular-nums}
+.stand{font-size:14px;font-weight:700;white-space:nowrap;color:var(--blau)}
+.stand.on{color:var(--gruen)}
+.mehr{padding:4px 16px 16px}
+.mehr p{white-space:pre-line;color:var(--leise);font-size:15px;margin-top:12px}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;padding-top:12px;border-top:1px solid var(--linie)}
+.zahlen b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.zahlen span{font-size:13px;color:var(--leise)}
+.leer{padding-top:12px;border-top:1px solid var(--linie);color:var(--leise);font-size:15px}
+a{color:var(--blau)}
+.wunsch{margin-top:16px;padding-top:14px;border-top:1px solid var(--linie)}
+.wunsch label{display:block;font-weight:700;margin-bottom:8px}
+.wunsch textarea{display:block;width:100%;min-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--linie);border-radius:12px;padding:12px}
+.wunsch textarea:focus-visible{outline:3px solid var(--blau);outline-offset:1px}
+.wunsch div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.wunsch button{border:1px solid var(--linie);border-radius:12px;min-height:48px;padding:0 18px;font-weight:600}
+.wunsch .senden{flex:1 1 200px;background:var(--gelb);border-color:var(--gelb);color:#14233f;font-weight:800}
+.wunsch button:disabled{opacity:.35;cursor:default}
+.wunsch output{display:block;min-height:1.5em;margin-top:8px;color:var(--leise);font-size:15px}
+@media(max-width:420px){.zeile{grid-template-columns:54px 1fr}.stand{grid-column:2;margin-top:-10px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Sendeplan</h1><span id="summe"></span></header>
+<div class="raster">
+<section class="links" aria-label="Player">
+<div class="buehne"><video id="v" playsinline controls preload="metadata"></video><img id="b" alt="" hidden></div>
+<div class="knoepfe"><button id="z" aria-label="Vorheriger Beitrag">←</button><button class="start" id="s">Alle abspielen</button><button id="n" aria-label="Nächster Beitrag">→</button></div>
+</section>
+<ol id="liste" aria-label="Beiträge nach Termin"></ol>
+</div>
+</main>
+<script src="daten.js"></script>
+<script>
+const $=i=>document.getElementById(i),P=BEITRAEGE,v=$('v'),b=$('b');
+let i=0,bild=0,reihe=false,uhr;
+const TZ={timeZone:'Europe/Berlin'};
+const zeit=d=>new Intl.DateTimeFormat('de-DE',{...TZ,weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(d)+', '+new Intl.DateTimeFormat('de-DE',{...TZ,hour:'2-digit',minute:'2-digit'}).format(d)+' Uhr';
+const zahl=n=>n==null?'–':n.toLocaleString('de-DE');
+// "Online" nur mit bestätigtem Link. Ohne Link zeigt die Seite nur, dass der Termin vorbei ist.
+const stand=p=>p.link?['Online','on']:new Date(p.termin)<=new Date()?['Termin vorbei','']:['Geplant',''];
+const FELDER=[['aufrufe','Aufrufe'],['reichweite','Reichweite'],['likes','Likes'],['kommentare','Kommentare'],['geteilt','Geteilt'],['gespeichert','Gespeichert']];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// Der Projektordner steht nicht im Code, weil die Seite öffentlich ist. Einmal mit #ordner=... öffnen, der Browser merkt ihn sich.
+const lies=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},merke=(k,w)=>{try{w?localStorage.setItem(k,w):localStorage.removeItem(k)}catch{}};
+function ordner(){const f=new URLSearchParams(location.hash.slice(1)).get('ordner');
+  if(f){merke('ordner',f);history.replaceState(null,'',location.pathname+location.search)}}
+ordner();addEventListener('hashchange',ordner);
+// Was Claude dabei beachten muss, steht in der CLAUDE.md des Projekts, Abschnitt Videoseite.
+const auftrag=(p,w)=>`Änderungswunsch von der Videoseite (Regeln: CLAUDE.md)
+Beitrag: ${p.titel}, ${zeit(new Date(p.termin))}
+
+${w}`;
+// Beim Schreiben nicht zum nächsten Beitrag springen.
+const halt=()=>{if(reihe){reihe=false;$('s').textContent='Alle abspielen'}};
+function wunsch(p){
+  const k='wunsch:'+p.termin,d=el('div','wunsch'),l=el('label','','Was soll geändert werden?'),t=el('textarea'),z=el('div'),
+    a=el('button','senden','An Claude Code geben'),c=el('button','','Text kopieren'),o=el('output');
+  l.htmlFor=t.id='wunsch';t.maxLength=3000;t.placeholder='Zum Beispiel: Die zweite Nachricht soll länger stehen bleiben.';t.value=lies(k);
+  const pruefe=()=>{a.disabled=c.disabled=!t.value.trim()};
+  t.oninput=()=>{halt();merke(k,t.value);pruefe();o.textContent=''};pruefe();
+  t.onfocus=halt;
+  a.onclick=async()=>{v.pause();const f=lies('ordner'),x=auftrag(p,t.value.trim()),
+      link=q=>'claude://code/new?q='+encodeURIComponent(q)+(f?'&folder='+encodeURIComponent(f):'');
+    let u=link(x),m='Claude öffnet sich mit deinem Auftrag. Ordner bestätigen, dann auf Senden klicken.';
+    // Windows kürzt lange Links. Dann geht der Text über die Zwischenablage.
+    if(u.length>1900){try{await navigator.clipboard.writeText(x)}catch{o.textContent='Der Text ist zu lang. Bitte kürzen.';return}
+      u=link('Änderungswunsch von der Videoseite, hier einfügen:\n');m='Dein Text ist lang und wurde kopiert. Claude öffnet sich: dort mit Strg+V einfügen und auf Senden klicken.'}
+    location.href=u;o.textContent=m};
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(auftrag(p,t.value.trim()));o.textContent='Kopiert. Du kannst den Text in Claude einfügen.'}catch{o.textContent='Kopieren hat nicht geklappt. Bitte den Text von Hand markieren.'}};
+  z.append(a,c);d.append(l,t,z,o);return d}
+function malen(){
+  const L=$('liste');L.replaceChildren();
+  P.forEach((p,k)=>{
+    const li=el('li',k===i?'an':''),z=el('button','zeile'),im=el('img');im.src=p.vorschau;im.alt='';
+    const m=el('span');m.append(el('span','titel',p.titel),el('span','zeit',zeit(new Date(p.termin))));
+    const [t,c]=stand(p);z.append(im,m,el('span','stand '+c,t));
+    z.setAttribute('aria-expanded',k===i);z.onclick=()=>{reihe=false;zeige(k,true)};li.append(z);
+    if(k===i){
+      const d=el('div','mehr');
+      if(p.zahlen){const g=el('div','zahlen');FELDER.forEach(([f,n])=>{const x=el('div');x.append(el('b','',zahl(p.zahlen[f])),el('span','',n));g.append(x)});d.append(g)}
+      else d.append(el('div','leer',p.link||new Date(p.termin)<=new Date()?'Zahlen noch nicht abgerufen.':'Zahlen gibt es, sobald der Beitrag online ist.'));
+      d.append(el('p','',p.text));
+      if(p.link){const q=el('p'),a=el('a','','Auf Instagram ansehen');a.href=p.link;a.target='_blank';a.rel='noopener';q.append(a);d.append(q)}
+      d.append(wunsch(p));li.append(d)}
+    L.append(li)});
+  $('z').disabled=i===0;$('n').disabled=i===P.length-1;
+  $('s').textContent=reihe?'Stopp':'Alle abspielen';
+}
+function zeige(k,los){
+  clearTimeout(uhr);i=k;bild=0;const p=P[k];v.pause();
+  if(p.bilder){v.hidden=true;b.hidden=false;folie()}
+  else{b.hidden=true;v.hidden=false;v.poster=p.vorschau;v.src=p.video;if(los)v.play().catch(()=>{})}
+  malen()}
+function folie(){const p=P[i];b.src=p.bilder[bild];b.alt=p.titel+', Bild '+(bild+1)+' von '+p.bilder.length;
+  uhr=setTimeout(()=>{if(bild<p.bilder.length-1){bild++;folie()}else if(reihe)weiter()},4000)}
+function weiter(){if(i<P.length-1)zeige(i+1,true);else{reihe=false;malen()}}
+v.onended=()=>{if(reihe)weiter()};
+b.onclick=()=>{const p=P[i];clearTimeout(uhr);bild=(bild+1)%p.bilder.length;folie()};
+$('s').onclick=()=>{reihe=!reihe;if(reihe)zeige(0,true);else{v.pause();clearTimeout(uhr);malen()}};
+$('z').onclick=()=>zeige(i-1,true);$('n').onclick=()=>zeige(i+1,true);
+const on=P.filter(p=>p.link).length,auf=P.reduce((a,p)=>a+(p.zahlen?.aufrufe||0),0),s=$('summe');
+s.append(el('b','',zahl(KONTO.follower)),' Follower · ',el('b','',on+' von '+P.length),' online · ',el('b','',zahl(auf)),' Aufrufe · Zahlen vom '+KONTO.stand);
+zeige(0,false);
+</script>
+</body>
+</html>
