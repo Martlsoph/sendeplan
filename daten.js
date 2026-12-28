@@ -98,3 +98,8 @@ const BEITRAEGE=[
   "zahlen": null
  }
 ];
+// Figuren der Serie, neueste zuerst
+const FAMILIE=[
+ {"titel":"Probe 2","text":"stärker überzeichnet, 28.12.2026","bild":"medien/familie-fuchs-2.jpg","alt":"Papa, Mama, Sohn, Tochter und Oma Fuchs als überzeichnete Comicfiguren"},
+ {"titel":"Probe 1","text":"erster Entwurf, 28.12.2026","bild":"medien/familie-fuchs-1.jpg","alt":"Papa, Mama, Sohn, Tochter und Oma Fuchs als Comicfiguren, erster Entwurf"}
+];

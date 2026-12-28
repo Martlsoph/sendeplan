@@ -40,6 +40,12 @@ li.an{border-color:var(--gelb)}
 .zahlen span{font-size:13px;color:var(--leise)}
 .leer{padding-top:12px;border-top:1px solid var(--linie);color:var(--leise);font-size:15px}
 a{color:var(--blau)}
+.familie{margin-top:44px;scroll-margin-top:20px}
+.familie h2{font-size:24px;font-weight:800;margin-bottom:14px}
+.familie figure{background:var(--karte);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.familie img{display:block;width:100%;height:auto}
+.familie figcaption{padding:12px 16px;color:var(--leise)}
+.familie figcaption b{color:var(--text)}
 .wunsch{margin-top:16px;padding-top:14px;border-top:1px solid var(--linie)}
 .wunsch label{display:block;font-weight:700;margin-bottom:8px}
 .wunsch textarea{display:block;width:100%;min-height:120px;resize:vertical;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--linie);border-radius:12px;padding:12px}
@@ -54,7 +60,7 @@ a{color:var(--blau)}
 </head>
 <body>
 <main>
-<header><h1>Sendeplan</h1><span id="summe"></span></header>
+<header><h1>Sendeplan</h1><span id="summe"></span><a href="#familie">Familie Fuchs ansehen</a></header>
 <div class="raster">
 <section class="links" aria-label="Player">
 <div class="buehne"><video id="v" playsinline controls preload="metadata"></video><img id="b" alt="" hidden></div>
@@ -62,6 +68,7 @@ a{color:var(--blau)}
 </section>
 <ol id="liste" aria-label="Beiträge nach Termin"></ol>
 </div>
+<section class="familie" id="familie"><h2>Familie Fuchs</h2></section>
 </main>
 <script src="daten.js"></script>
 <script>
@@ -80,7 +87,7 @@ function ordner(){const f=new URLSearchParams(location.hash.slice(1)).get('ordne
   if(f){merke('ordner',f);history.replaceState(null,'',location.pathname+location.search)}}
 ordner();addEventListener('hashchange',ordner);
 const auftrag=(p,w)=>`Änderungswunsch von der Videoseite
-Beitrag: ${p.titel}, ${zeit(new Date(p.termin))}
+Betrifft: ${p.titel}${p.termin?', '+zeit(new Date(p.termin)):''}
 
 ${w}
 
@@ -88,9 +95,9 @@ Bau die Änderung und zeig sie mir. Den geplanten Beitrag und die Videoseite ers
 // Beim Schreiben nicht zum nächsten Beitrag springen.
 const halt=()=>{if(reihe){reihe=false;$('s').textContent='Alle abspielen'}};
 function wunsch(p){
-  const k='wunsch:'+p.termin,d=el('div','wunsch'),l=el('label','','Was soll geändert werden?'),t=el('textarea'),z=el('div'),
+  const k='wunsch:'+(p.termin||p.titel),d=el('div','wunsch'),l=el('label','','Was soll geändert werden?'),t=el('textarea'),z=el('div'),
     a=el('button','senden','An Claude Code geben'),c=el('button','','Text kopieren'),o=el('output');
-  l.htmlFor=t.id='wunsch';t.maxLength=3000;t.placeholder='Zum Beispiel: Die zweite Nachricht soll länger stehen bleiben.';t.value=lies(k);
+  l.htmlFor=t.id=p.termin?'wunsch':'wunsch-familie';t.maxLength=3000;t.placeholder='Zum Beispiel: Die zweite Nachricht soll länger stehen bleiben.';t.value=lies(k);
   const pruefe=()=>{a.disabled=c.disabled=!t.value.trim()};
   t.oninput=()=>{halt();merke(k,t.value);pruefe();o.textContent=''};pruefe();
   t.onfocus=halt;
@@ -135,6 +142,9 @@ $('s').onclick=()=>{reihe=!reihe;if(reihe)zeige(0,true);else{v.pause();clearTime
 $('z').onclick=()=>zeige(i-1,true);$('n').onclick=()=>zeige(i+1,true);
 const on=P.filter(p=>p.link).length,auf=P.reduce((a,p)=>a+(p.zahlen?.aufrufe||0),0),s=$('summe');
 s.append(el('b','',zahl(KONTO.follower)),' Follower · ',el('b','',on+' von '+P.length),' online · ',el('b','',zahl(auf)),' Aufrufe · Zahlen vom '+KONTO.stand);
+FAMILIE.forEach(f=>{const g=el('figure'),m=el('img'),c=el('figcaption');m.src=f.bild;m.alt=f.alt;m.width=1600;m.height=900;m.loading='lazy';
+  c.append(el('b','',f.titel),' · '+f.text);g.append(m,c);$('familie').append(g)});
+$('familie').append(wunsch({titel:'Familie Fuchs (Figuren)'}));
 zeige(0,false);
 </script>
 </body>
