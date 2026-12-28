@@ -100,6 +100,7 @@ const BEITRAEGE=[
 ];
 // Figuren der Serie, neueste zuerst
 const FAMILIE=[
+ {"titel":"Probe 3","text":"neu eingekleidet, 28.12.2026","bild":"medien/familie-fuchs-3.jpg","alt":"Familie Fuchs in knallbunter Kleidung: Papa in pinker Hose, Mama im pinken Pulli mit gelbem Schriftzug Voll"},
  {"titel":"Probe 2","text":"stärker überzeichnet, 28.12.2026","bild":"medien/familie-fuchs-2.jpg","alt":"Papa, Mama, Sohn, Tochter und Oma Fuchs als überzeichnete Comicfiguren"},
  {"titel":"Probe 1","text":"erster Entwurf, 28.12.2026","bild":"medien/familie-fuchs-1.jpg","alt":"Papa, Mama, Sohn, Tochter und Oma Fuchs als Comicfiguren, erster Entwurf"}
 ];
