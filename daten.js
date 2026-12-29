@@ -3,11 +3,11 @@ const KONTO={"follower": 0, "stand": "28.12.2026"};
 const BEITRAEGE=[
  {
   "titel": "Der Zettel",
-  "termin": "2026-12-29T18:00:00+01:00",
+  "termin": "2026-12-29T13:28:00+01:00",
   "vorschau": "medien/zettel.jpg",
   "video": "medien/zettel.mp4",
   "text": "Werbung\n\nZettel an der Scheibe und ausnahmsweise gute Nachrichten. Ist ein reines E-Auto auf dich zugelassen? Dann kannst du die THG-Prämie 2027 beantragen. Es zählt, wer im Fahrzeugschein steht.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgquote #thgprämie #eauto #elektroauto",
-  "link": null,
+  "link": "https://www.instagram.com/reel/DhiE30AAX0Y/",
   "zahlen": null
  },
  {
