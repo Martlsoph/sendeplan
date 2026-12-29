@@ -2,6 +2,33 @@
 const KONTO={"follower": 0, "stand": "28.12.2026"};
 const BEITRAEGE=[
  {
+  "titel": "Quiz: Wer bekommt die Prämie?",
+  "termin": "2026-12-28T20:01:00+01:00",
+  "vorschau": "medien/quiz.jpg",
+  "video": "medien/quiz.mp4",
+  "text": "Werbung\n\nA, B oder C? Schreib deine Antwort in die Kommentare, bevor du weiterschaust. Lernst du gern mit Quiz, in der Schule, im Studium oder einfach so? Dann fragt euch gegenseitig ab: sie ihn, er sie, Mama ihr Kind. Stehst du bei einem reinen E-Auto im Schein? Dann hol dir die THG-Prämie 2027 über den Link in meiner Bio.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
+  "link": "https://www.instagram.com/reel/DhgNIG_y4ac/",
+  "zahlen": null
+ },
+ {
+  "titel": "Oma Geldbeutel",
+  "termin": "2026-12-29T07:58:00+01:00",
+  "vorschau": "medien/oma-geldbeutel.jpg",
+  "video": "medien/oma-geldbeutel.mp4",
+  "text": "Werbung\n\nFür ein reines E-Auto gibt es jedes Jahr Geld: die THG-Prämie. Bekommen kann sie, wer im Fahrzeugschein steht. Nicht, wer fährt.\n\nStehst du drin? Hol sie dir für 2027 über den Link in meiner Bio. Steht Oma drin? Schick ihr das Video.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
+  "link": "https://www.instagram.com/reel/DhhfHfBA5HL/",
+  "zahlen": null
+ },
+ {
+  "titel": "Chat mit Mama",
+  "termin": "2026-12-29T12:00:00+01:00",
+  "vorschau": "medien/chat-mit-mama.jpg",
+  "video": "medien/chat-mit-mama.mp4",
+  "text": "Werbung\n\nDieses Gespräch dauert eine Minute und kann sich lohnen. Frag heute mal nach, auf wen euer E-Auto zugelassen ist, und schick das Video gleich mit. Zur THG-Prämie 2027 geht es über den Link in meiner Bio.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
+  "link": "https://www.instagram.com/reel/Dhh65XoBArm/",
+  "zahlen": null
+ },
+ {
   "titel": "Der Zettel",
   "termin": "2026-12-29T13:28:00+01:00",
   "vorschau": "medien/zettel.jpg",
