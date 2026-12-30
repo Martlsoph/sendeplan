@@ -63,7 +63,7 @@ a{color:var(--blau)}
 </head>
 <body>
 <main>
-<header><h1>Sendeplan</h1><span id="summe"></span><a href="#familie">Familie Fuchs ansehen</a></header>
+<header><h1>Sendeplan</h1><span id="summe"></span></header>
 <div class="raster">
 <section class="links" aria-label="Player">
 <div class="buehne"><video id="v" playsinline controls preload="metadata"></video><img id="b" alt="" hidden></div>
@@ -72,12 +72,11 @@ a{color:var(--blau)}
 </section>
 <div class="spalten">
 <section aria-label="Instagram"><h2>Instagram</h2><p>@thgquote.leichtgemacht</p><ol id="Instagram"></ol></section>
-<section aria-label="TikTok"><h2>TikTok</h2><p>@fuechseimchat</p><ol id="TikTok"></ol></section>
+<section aria-label="TikTok"><h2>TikTok</h2><p>@fuechseimchat</p><ol id="TikTok"></ol><p>Pausiert.</p></section>
 </div>
 </div>
-<section class="familie" id="familie"><h2>Familie Fuchs</h2></section>
 </main>
-<script src="daten.js?v=20261230d"></script>
+<script src="daten.js?v=20261230e"></script>
 <script>
 const $=i=>document.getElementById(i),P=[...BEITRAEGE.map(p=>({kanal:'Instagram',...p})),...TIKTOK.map(p=>({kanal:'TikTok',...p}))],v=$('v'),b=$('b');
 let i=0,bild=0,reihe=false,uhr;
@@ -153,9 +152,6 @@ $('z').onclick=()=>zeige(i-1,true);$('n').onclick=()=>zeige(i+1,true);
 if(innerWidth>=860)$('angaben').open=true;
 const on=P.filter(p=>p.link||p.online).length,auf=P.reduce((a,p)=>a+(p.zahlen?.aufrufe||0),0),s=$('summe');
 s.append(el('b','',zahl(KONTO.follower)),' Follower · ',el('b','',on+' von '+P.length),' online · ',el('b','',zahl(auf)),' Aufrufe · Zahlen vom '+KONTO.stand);
-FAMILIE.forEach(f=>{const g=el('figure'),m=el('img'),c=el('figcaption');m.src=f.bild;m.alt=f.alt;m.width=1600;m.height=900;m.loading='lazy';
-  c.append(el('b','',f.titel),' · '+f.text);g.append(m,c);$('familie').append(g)});
-$('familie').append(wunsch({titel:'Familie Fuchs (Figuren)'}));
 zeige(0,false);
 </script>
 </body>
