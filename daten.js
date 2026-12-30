@@ -110,8 +110,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 002: Finderlohn",
   "termin": "2027-01-02T11:00:00+01:00",
-  "vorschau": "medien/folge-01.jpg",
-  "video": "medien/folge-01.mp4",
+  "vorschau": "medien/neu-002.jpg",
+  "video": "medien/neu-002.mp4",
   "text": "Werbung\n\nFüchseImChat 002\n\nDu fährst, Mama steht im Schein? Dann bekommt sie die THG-Prämie 2027. Finderlohn ist Verhandlungssache. Gilt für reine E-Autos.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -128,8 +128,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 003: Falscher Alarm",
   "termin": "2027-01-05T18:00:00+01:00",
-  "vorschau": "medien/folge-02.jpg",
-  "video": "medien/folge-02.mp4",
+  "vorschau": "medien/neu-003.jpg",
+  "video": "medien/neu-003.mp4",
   "text": "Werbung\n\nFüchseImChat 003\n\nEine Nachricht, die mit „es geht ums Auto“ anfängt und gut ausgeht. Für reine E-Autos gibt es die THG-Prämie 2027. Bekommen kann sie, wer im Fahrzeugschein steht. Schick das deinen Eltern, aber warn sie vor.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -137,8 +137,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 004: Akku 3 Prozent",
   "termin": "2027-01-07T18:00:00+01:00",
-  "vorschau": "medien/folge-03.jpg",
-  "video": "medien/folge-03.mp4",
+  "vorschau": "medien/neu-004.jpg",
+  "video": "medien/neu-004.mp4",
   "text": "Werbung\n\nFüchseImChat 004\n\nMit wie viel Prozent hast du das Auto zuletzt zurückgestellt? Sei ehrlich. Steht Mama bei eurem reinen E-Auto im Schein, kann sie die THG-Prämie 2027 beantragen. Das hebt die Laune.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -146,8 +146,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 005: Oma ist schneller",
   "termin": "2027-01-09T11:00:00+01:00",
-  "vorschau": "medien/folge-04.jpg",
-  "video": "medien/folge-04.mp4",
+  "vorschau": "medien/neu-005.jpg",
+  "video": "medien/neu-005.mp4",
   "text": "Werbung\n\nFüchseImChat 005\n\nWährend ihr noch diskutiert, hat Oma schon beantragt. Die THG-Prämie 2027 bekommt, wer bei einem reinen E-Auto im Fahrzeugschein steht. Gruß Oma.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -155,8 +155,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 006: Klick da nicht drauf",
   "termin": "2027-01-12T18:00:00+01:00",
-  "vorschau": "medien/folge-05.jpg",
-  "video": "medien/folge-05.mp4",
+  "vorschau": "medien/neu-006.jpg",
+  "video": "medien/neu-006.mp4",
   "text": "Werbung\n\nFüchseImChat 006\n\nHat dein Papa auch jeden Link im Verdacht? Die THG-Prämie gibt es wirklich. Du zahlst nichts, und um das Umweltbundesamt kümmern wir uns. Gilt für reine E-Autos, für 2027 und für die Person im Fahrzeugschein.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -164,8 +164,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 007: Mein Auto",
   "termin": "2027-01-14T18:00:00+01:00",
-  "vorschau": "medien/folge-06.jpg",
-  "video": "medien/folge-06.mp4",
+  "vorschau": "medien/neu-007.jpg",
+  "video": "medien/neu-007.mp4",
   "text": "Werbung\n\nFüchseImChat 007\n\nDu fährst es jeden Tag. Dein Name steht trotzdem nicht im Schein. Die THG-Prämie 2027 fürs reine E-Auto bekommt, wer drinsteht. Markier die Person, der DEIN Auto gehört.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -173,8 +173,8 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 008: Sprachnachricht",
   "termin": "2027-01-16T11:00:00+01:00",
-  "vorschau": "medien/folge-07.jpg",
-  "video": "medien/folge-07.mp4",
+  "vorschau": "medien/neu-008.jpg",
+  "video": "medien/neu-008.mp4",
   "text": "Werbung\n\nFüchseImChat 008\n\nJa oder nein: Steht dein Papa bei eurem reinen E-Auto im Fahrzeugschein? Dann kann er die THG-Prämie 2027 beantragen. Antwort bitte in unter sieben Minuten.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
   "link": null,
   "zahlen": null
@@ -182,9 +182,102 @@ const BEITRAEGE=[
  {
   "titel": "FüchseImChat 009: Finderlohn Teil 2",
   "termin": "2027-01-19T18:00:00+01:00",
-  "vorschau": "medien/folge-08.jpg",
-  "video": "medien/folge-08.mp4",
+  "vorschau": "medien/neu-009.jpg",
+  "video": "medien/neu-009.mp4",
   "text": "Werbung\n\nFüchseImChat 009\n\nWas wäre dein Finderlohn? Schreib es in die Kommentare. Die THG-Prämie 2027 fürs reine E-Auto bekommt, wer im Fahrzeugschein steht. Alles andere regelt die Familie.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
+  "link": null,
+  "zahlen": null
+ }
+];
+// TikTok, @fuechseimchat. termin null = noch nicht geplant, online true = online ohne bekannten Link
+const TIKTOK=[
+ {
+  "titel": "FüchseImChat 001: Chat mit Mama",
+  "termin": "2026-12-30T08:34:00+01:00",
+  "vorschau": "medien/chat-mit-mama.jpg",
+  "video": "medien/tiktok-001.mp4",
+  "text": "",
+  "online": true,
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 002: Finderlohn",
+  "termin": null,
+  "vorschau": "medien/neu-002.jpg",
+  "video": "medien/tiktok-002.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 003: Falscher Alarm",
+  "termin": null,
+  "vorschau": "medien/neu-003.jpg",
+  "video": "medien/tiktok-003.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 004: Akku 3 Prozent",
+  "termin": null,
+  "vorschau": "medien/neu-004.jpg",
+  "video": "medien/tiktok-004.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 005: Oma ist schneller",
+  "termin": null,
+  "vorschau": "medien/neu-005.jpg",
+  "video": "medien/tiktok-005.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 006: Klick da nicht drauf",
+  "termin": null,
+  "vorschau": "medien/neu-006.jpg",
+  "video": "medien/tiktok-006.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 007: Mein Auto",
+  "termin": null,
+  "vorschau": "medien/neu-007.jpg",
+  "video": "medien/tiktok-007.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 008: Sprachnachricht",
+  "termin": null,
+  "vorschau": "medien/neu-008.jpg",
+  "video": "medien/tiktok-008.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "FüchseImChat 009: Finderlohn Teil 2",
+  "termin": null,
+  "vorschau": "medien/neu-009.jpg",
+  "video": "medien/tiktok-009.mp4",
+  "text": "",
+  "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
   "link": null,
   "zahlen": null
  }
