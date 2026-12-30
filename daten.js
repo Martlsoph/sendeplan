@@ -195,12 +195,12 @@ const TIKTOK=[
  },
  {
   "titel": "FüchseImChat 002: Finderlohn",
-  "termin": "2027-01-02T19:00:00+01:00",
+  "termin": "2026-12-30T11:47:00+01:00",
   "vorschau": "medien/neu-002.jpg",
   "video": "medien/tiktok-002.mp4",
   "text": "Werbung\n\nFinn findet Geld für Papa und will Finderlohn. Dann meldet sich Mama. Auf wen ist euer E-Auto zugelassen?\n\nDie THG-Prämie 2027 fürs reine E-Auto bekommt, wer im Fahrzeugschein steht. Die Adresse steht am Ende vom Video.\n\nIch arbeite bei Elektrovorteil.\n\n#füchseimchat #familiefuchs #eauto #thgprämie",
   "hinweis": "Schluss mit Adresse statt „Link in der Bio“.",
-  "link": null,
+  "link": "https://www.tiktok.com/@fuechseimchat/video/7725046821030006038",
   "zahlen": null
  },
  {
