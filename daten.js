@@ -1,5 +1,5 @@
 // link: Instagram-Adresse nach dem Posten. zahlen: {aufrufe,reichweite,likes,kommentare,geteilt,gespeichert}
-const KONTO={"follower": 0, "stand": "29.12.2026"};
+const KONTO={"follower": 1, "stand": "30.12.2026"};
 const BEITRAEGE=[
  {
   "titel": "Quiz: Wer bekommt die Prämie?",
@@ -8,14 +8,7 @@ const BEITRAEGE=[
   "video": "medien/quiz.mp4",
   "text": "Werbung\n\nA, B oder C? Schreib deine Antwort in die Kommentare, bevor du weiterschaust. Lernst du gern mit Quiz, in der Schule, im Studium oder einfach so? Dann fragt euch gegenseitig ab: sie ihn, er sie, Mama ihr Kind. Stehst du bei einem reinen E-Auto im Schein? Dann hol dir die THG-Prämie 2027 über den Link in meiner Bio.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
   "link": "https://www.instagram.com/reel/DhgNIG_y4ac/",
-  "zahlen": {
-   "aufrufe": 22,
-   "reichweite": 20,
-   "likes": 1,
-   "kommentare": 0,
-   "geteilt": 0,
-   "gespeichert": 0
-  }
+  "zahlen": {"aufrufe": 22, "reichweite": 20, "likes": 1, "kommentare": 0, "geteilt": 0, "gespeichert": 0}
  },
  {
   "titel": "Oma Geldbeutel",
@@ -24,14 +17,7 @@ const BEITRAEGE=[
   "video": "medien/oma-geldbeutel.mp4",
   "text": "Werbung\n\nFür ein reines E-Auto gibt es jedes Jahr Geld: die THG-Prämie. Bekommen kann sie, wer im Fahrzeugschein steht. Nicht, wer fährt.\n\nStehst du drin? Hol sie dir für 2027 über den Link in meiner Bio. Steht Oma drin? Schick ihr das Video.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
   "link": "https://www.instagram.com/reel/DhhfHfBA5HL/",
-  "zahlen": {
-   "aufrufe": 94,
-   "reichweite": 92,
-   "likes": 2,
-   "kommentare": 0,
-   "geteilt": 0,
-   "gespeichert": 0
-  }
+  "zahlen": {"aufrufe": 101, "reichweite": 99, "likes": 2, "kommentare": 0, "geteilt": 0, "gespeichert": 0}
  },
  {
   "titel": "FüchseImChat 001: Chat mit Mama",
@@ -40,14 +26,7 @@ const BEITRAEGE=[
   "video": "medien/chat-mit-mama.mp4",
   "text": "Werbung\n\nFüchseImChat 001\n\nDieses Gespräch dauert eine Minute und kann sich lohnen. Frag heute mal nach, auf wen euer E-Auto zugelassen ist, und schick das Video gleich mit. Zur THG-Prämie 2027 geht es über den Link in meiner Bio.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
   "link": "https://www.instagram.com/reel/Dhh65XoBArm/",
-  "zahlen": {
-   "aufrufe": 0,
-   "reichweite": 0,
-   "likes": 1,
-   "kommentare": 0,
-   "geteilt": 0,
-   "gespeichert": 0
-  }
+  "zahlen": {"aufrufe": 23, "reichweite": 22, "likes": 1, "kommentare": 0, "geteilt": 0, "gespeichert": 0}
  },
  {
   "titel": "Der Zettel",
@@ -56,14 +35,7 @@ const BEITRAEGE=[
   "video": "medien/zettel.mp4",
   "text": "Werbung\n\nZettel an der Scheibe und ausnahmsweise gute Nachrichten. Ist ein reines E-Auto auf dich zugelassen? Dann kannst du die THG-Prämie 2027 beantragen. Es zählt, wer im Fahrzeugschein steht.\n\nIch arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgquote #thgprämie #eauto #elektroauto",
   "link": "https://www.instagram.com/reel/DhiE30AAX0Y/",
-  "zahlen": {
-   "aufrufe": 0,
-   "reichweite": 0,
-   "likes": 0,
-   "kommentare": 0,
-   "geteilt": 0,
-   "gespeichert": 0
-  }
+  "zahlen": {"aufrufe": 72, "reichweite": 66, "likes": 1, "kommentare": 0, "geteilt": 0, "gespeichert": 0}
  },
  {
   "titel": "Drei Haken",
@@ -90,11 +62,31 @@ const BEITRAEGE=[
   "zahlen": null
  },
  {
+  "titel": "Mama schreibt … (Story)",
+  "termin": "2026-12-31T12:00:00+01:00",
+  "vorschau": "medien/mama-schreibt-uebermorgen.jpg",
+  "video": "medien/mama-schreibt-uebermorgen.mp4",
+  "text": "",
+  "hinweis": "Story, nach 24 Stunden wieder weg.",
+  "link": null,
+  "zahlen": null
+ },
+ {
   "titel": "Ist das echt?",
   "termin": "2026-12-31T18:00:00+01:00",
   "vorschau": "medien/ist-das-echt.jpg",
   "video": "medien/ist-das-echt.mp4",
   "text": "Werbung\n\nKlingt nach einem Trick, ist aber keiner. Du zahlst nichts, um das Umweltbundesamt kümmern wir uns, und deine Prämie wird vertraglich festgelegt. Welche Frage hast du noch? Ab in die Kommentare. Zur THG-Prämie 2027: Link in meiner Bio.\n\nIch arbeite bei Elektrovorteil.\n\n#thgprämie #thgquote #eauto #elektroauto",
+  "link": null,
+  "zahlen": null
+ },
+ {
+  "titel": "Mama schreibt … (Reel)",
+  "termin": "2027-01-01T12:00:00+01:00",
+  "vorschau": "medien/mama-schreibt-morgen.jpg",
+  "video": "medien/mama-schreibt-morgen.mp4",
+  "text": "Werbung\n\nPapa ist sich sicher. Mama tippt. Was schreibt sie? Tipps bitte in die Kommentare, Auflösung morgen um 11.\n\nFür reine E-Autos gibt’s die THG-Prämie 2027. Bekommen kann sie nur, wer im Fahrzeugschein steht. Ich arbeite bei Elektrovorteil. Link in meiner Bio.\n\n#thgprämie #eauto #elektroauto #familiengruppe",
+  "hinweis": "Macht neugierig auf FüchseImChat 002 am Samstag.",
   "link": null,
   "zahlen": null
  },
@@ -198,8 +190,8 @@ const TIKTOK=[
   "video": "medien/tiktok-001.mp4",
   "text": "",
   "online": true,
-  "link": null,
-  "zahlen": null
+  "link": "https://www.tiktok.com/@fuechseimchat/video/7724995776190876961",
+  "zahlen": {"aufrufe": 456, "reichweite": null, "likes": 0, "kommentare": 0, "geteilt": 0, "gespeichert": 0}
  },
  {
   "titel": "FüchseImChat 002: Finderlohn",
